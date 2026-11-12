@@ -1,19 +1,43 @@
-# Spotify Taste Studio
+# Taste Studio
 
-A local Streamlit app for exploring Spotify listening data, discovering songs related to a seed track, asking a Groq model about your music taste, creating private playlists from AI-generated song suggestions, and analyzing playlists.
+A local Streamlit app that reads your Spotify listening data and uses a Groq-hosted model to answer questions about it, build playlists, find related songs, and analyze your playlists.
+
+It is a single-user app meant to run on your own machine. It is not set up for multi-user hosting.
+
+## What it does
+
+| Tab | What you get |
+|---|---|
+| **Habits** | Your top artists and tracks, genre and decade breakdowns, and the hours you listen. |
+| **Ask** | Free-form questions about your top 50 tracks, top 20 artists and last 50 plays. |
+| **Build** | A playlist from a theme such as "punk from California in the late 70s". You can save it to Spotify as a private playlist. |
+| **Discover** | Songs related to a track you pick, skipping anything already in your top tracks and recent plays. |
+| **Playlists** | An overview of one of your playlists, plus a chat that can filter it, for example "songs sung by women in a language other than English". |
 
 ## Requirements
 
 - Python 3.10 or newer
-- A Spotify developer app
-- An Anthropic API key
+- A Spotify developer app (free)
+- A Groq API key (free tier works)
 
 ## Setup
 
 1. Create an app in the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard).
-2. Add `http://127.0.0.1:8501` as a **Redirect URI** in the Spotify app settings.
-3. Copy `.env.example` to `.env` and set `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, and `GROQ_API_KEY`. `GROQ_MODEL` is optional (default `llama-3.3-70b-versatile`).
-4. Create and activate a virtual environment, then install dependencies:
+2. In the app's settings, add `http://127.0.0.1:8501` as a **Redirect URI**.
+3. Create a file named `.env` in the project folder:
+
+   ```
+   SPOTIFY_CLIENT_ID=your-client-id
+   SPOTIFY_CLIENT_SECRET=your-client-secret
+   SPOTIFY_REDIRECT_URI=http://127.0.0.1:8501
+
+   GROQ_API_KEY=your-groq-key
+   GROQ_MODEL=openai/gpt-oss-120b
+   ```
+
+   `GROQ_MODEL` is optional and defaults to `llama-3.3-70b-versatile`. Larger models know more songs and make fewer mistakes.
+
+4. Create a virtual environment and install the dependencies:
 
    ```powershell
    py -m venv .venv
@@ -27,18 +51,61 @@ A local Streamlit app for exploring Spotify listening data, discovering songs re
    streamlit run app.py
    ```
 
-Open the local URL shown by Streamlit and connect Spotify. The first load fetches your top tracks and artists (Spotify's medium-term range) and up to 50 recently played tracks. Select **Load / refresh my listening data** again to refresh the sample.
+Open the URL Streamlit prints, then choose **Continue with Spotify**. Your listening data loads automatically after sign-in. The sign-in is remembered between runs until you choose **Sign out**. Reload the page to fetch fresh data.
 
-The **Playlist analysis** tab can load your Spotify playlists, show a genre-share pie chart, and answer questions using the selected playlist's accessible tracks. Genre percentages use Spotify's artist-level genre tags; a track's share is split evenly among its unique artist genres, and tracks without tags are counted as **Unknown**. Spotify may not provide genre tags for every artist. If you have already connected before using this feature, sign out and connect again so Spotify can grant the new `playlist-read-private` and `playlist-read-collaborative` permissions.
+## How playlist generation works
 
-The **Discover songs** tab searches Spotify for a seed track, then asks Groq for related songs and verifies each on Spotify. Recommendations are filtered against the loaded top-track and recent-play samples, but those samples are limited and cannot guarantee a song is truly unheard.
+The Build and Discover tabs use the same three steps, in up to three rounds:
 
-## Notes
+1. **Propose.** The model suggests real songs as title, artist and year.
+2. **Verify.** Each suggestion is searched on Spotify and kept only if the title and artist match a real track. Invented songs are dropped here. When several versions exist, the one closest to the stated year is used.
+3. **Review.** The model checks the verified tracks against your request and removes any that break it, such as the wrong era or a title that only contains a relevant word.
 
-- Keep `.env` private; it contains API credentials and is ignored by Git.
-- Spotify data stays in the active Streamlit session. When you ask a question or generate a playlist, music profile data is sent to Groq for inference. Playlist questions send the selected playlist's accessible track metadata and genre statistics.
-- For playlists, Groq proposes songs (title and artist), and each one is looked up on Spotify and kept only if the title and artist match a real track. The app runs up to three rounds to fill the requested count and lets you save a shorter playlist if it falls short.
-- Song discovery sends the selected track and top-artist context to Groq, which proposes related songs that are then verified on Spotify. Tracks found in the loaded top tracks, recent plays, or the seed are excluded.
-- Playlists are saved privately only after you choose the save button.
-- Spotify and Groq API/model availability may depend on the account and region. The app displays API errors instead of silently substituting results.
-- This starter uses Spotify's standard authorization-code flow and local Streamlit session state; it is intended for local development, not multi-user production hosting.
+The result prefers at most two tracks per artist. That limit is relaxed if the playlist would otherwise come up short, or if the request is about one artist.
+
+A playlist can come back shorter than you asked for. That means fewer real songs fit the request, and you can still save the shorter list.
+
+## How playlist analysis works
+
+Playlists can be large, so the model never reads the whole track list.
+
+1. Each unique artist is tagged once by the model with gender, languages, country and genres. Tags are saved in `.artist_tags.json`, so later runs only tag new artists. If tagging is interrupted, running the analysis again resumes where it stopped.
+2. The overview is written from statistics computed over every track.
+3. For a chat question, the model writes a small filter and the app applies it to every track. The matching list is exact for the tags it has. Questions that are not about those attributes are answered from the statistics.
+
+## Limits to know about
+
+- **Spotify rate limits.** Building a playlist makes a few dozen searches. Many playlists in a short time can get the app blocked from searching for up to a day. The app reports this instead of hanging.
+- **Spotify no longer returns genres or popularity.** Genres shown in the app come from the model's tags.
+- **Tags come from the model's knowledge.** They can be wrong, and they describe the artist, not each song. Obscure artists are often tagged "unknown" and are left out of filters.
+- **Playlist quality depends on the model.** Small models suggest more songs that do not exist, so more are dropped and playlists come back shorter.
+- **Some playlists cannot be read.** Spotify blocks access to certain playlists you do not own.
+- **Listening data is a sample.** Top lists cover roughly six months and recent plays cover the last 50 tracks.
+
+## Privacy
+
+- `.env` holds your API credentials, `.cache` holds your Spotify sign-in token, and `.artist_tags.json` holds the artist tags. All three are ignored by Git. Do not share them.
+- Your listening data stays on your machine, except for what is sent to Groq to answer a request: track and artist names, your top artists, and playlist statistics.
+- Nothing is written to your Spotify account unless you choose to save a playlist. Saved playlists are private.
+
+## Project layout
+
+| Path | Purpose |
+|---|---|
+| `app.py` | Sign-in, data loading and the tab layout. |
+| `tabs/` | One module per tab, each with a `render(spotify, data)` function. |
+| `spotify_service.py` | All Spotify calls: sign-in, listening data, playlists, search, saving. |
+| `ai_service.py` | All Groq calls: the chat helper, song proposals and the review step. |
+| `song_matcher.py` | The propose, verify and review pipeline. |
+| `playlist_chat.py` | Artist tagging, playlist statistics and the chat filter. |
+| `oauth_state.py` | Checks that a sign-in redirect really came from this app. |
+| `ui.py`, `.streamlit/config.toml` | Styling and the black and green theme. |
+| `tests/` | Offline tests for the parsing, matching and filter logic. |
+
+## Tests
+
+```powershell
+python -m unittest
+```
+
+The tests replace Spotify and Groq with fakes, so they need no credentials and make no network calls.
