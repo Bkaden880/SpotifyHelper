@@ -55,7 +55,7 @@ Open the URL Streamlit prints, then choose **Continue with Spotify**. Your liste
 
 ## Live demo
 
-**App:** _add your Streamlit URL here_
+**App:** https://spotifytastestudio.streamlit.app/
 
 The hosted app runs in **demo mode**: it is signed in to a shared demo Spotify account, so you can use every tab without signing in. Try:
 
