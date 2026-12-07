@@ -175,17 +175,18 @@ def find_related_songs(
     listening_data: dict[str, Any],
     count: int,
 ) -> list[Track]:
-    """Songs related to a seed, skipping the seed and anything in the listener's sample."""
-    sample = [*listening_data.get("top_tracks", []), *(i["track"] for i in listening_data.get("recent_tracks", []))]
-    known = [{"id": t.get("id"), "name": t["name"], "artists": [a["name"] for a in t["artists"]]} for t in sample]
+    """Songs related to the seed alone. The listener's taste and history are deliberately ignored,
+    so the same seed gets the same kind of recommendations for anyone.
+    `listening_data` is accepted for a uniform call signature but not used."""
+    del listening_data
     seed = f'{seed_track["name"]} by {", ".join(seed_track["artists"])}'
     tracks, error = find_songs(
         sp,
-        f"Songs related to {seed}: similar sound, adjacent artists, same scene or era. "
-        "Do not suggest the seed song itself.",
-        listening_data,
+        f"Songs related to {seed}: similar sound, mood, genre and era, adjacent artists from the "
+        "same scene. Base this only on the seed song. Do not suggest the seed song itself.",
+        {},  # no taste context
         count,
-        exclude=[seed_track, *known],
+        exclude=[seed_track],
     )
     if error and not tracks:
         raise RuntimeError(error)

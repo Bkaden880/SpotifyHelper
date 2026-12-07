@@ -109,10 +109,15 @@ def propose_songs(
         "only include songs you are confident exist. Output one song per line in exactly this "
         "format and nothing else: Title | Artist | Year"
     )
+    taste = (
+        f"Listener top artists (light taste context only; the request comes first): {seed_artists}\n"
+        if seed_artists
+        else ""
+    )
     user = (
         f"Request: {request}\n"
         f"Number of songs: {count}\n"
-        f"Listener top artists (light taste context only; the request comes first): {seed_artists}\n"
+        f"{taste}"
         f"Do not suggest these songs: {avoid or []}"
     )
     text = ""

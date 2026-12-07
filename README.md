@@ -11,7 +11,7 @@ It is a single-user app meant to run on your own machine. It is not set up for m
 | **Habits** | Your top artists and tracks, genre and decade breakdowns, and the hours you listen. |
 | **Ask** | Free-form questions about your top 50 tracks, top 20 artists and last 50 plays. |
 | **Build** | A playlist from a theme such as "punk from California in the late 70s". You can save it to Spotify as a private playlist. |
-| **Discover** | Songs related to a track you pick, skipping anything already in your top tracks and recent plays. |
+| **Discover** | Songs related to a track you pick, based only on that track (your listening history is not used). |
 | **Playlists** | An overview of one of your playlists, plus a chat that can filter it, for example "songs sung by women in a language other than English". |
 
 ## Requirements
@@ -107,6 +107,18 @@ Each prompt is run through the app's pipeline and two baselines, all asked for 1
 | `user_playlist` | The first user-made playlist Spotify returns for the prompt (the proposal's baseline). Development-mode apps get 403 on many playlists, so some prompts have no value. |
 
 Metrics: **literal violation rate** (tracks breaking a constraint, checked against Spotify metadata), **judge score** (1-10 blind fit rating by an LLM), **unique artists** (diversity), and **tokens** and **seconds** per playlist. Results go to `evaluation/results/`: `summary.md` (tables, violations, short playlists) and `playlists.csv`, which has an empty `manual_score_1_10` column for your own ratings.
+
+### Manual and user ratings
+
+Blind self-rating, so the score isn't biased by knowing which list came from this app:
+
+```powershell
+python evaluation/blind_sheet.py make    # results/blind_rating.csv, lists shown as A/B/C in random order
+# fill in your_score_1_10 for every row, save as CSV
+python evaluation/blind_sheet.py score   # results/manual_scores.md: averages per system and agreement with the LLM judge
+```
+
+User satisfaction from classmates: after trying the live app, testers answer a short form: (1) how well the playlist fit your theme, 1-10; (2) would you use this app, yes/maybe/no; (3) what went wrong, if anything.
 
 Caveats: the judge is an LLM, often the same model that built the playlist, so its scores can be biased toward this app. Spotify's release date is often a reissue or compilation date, so some "year" violations are a true song from the right era on a later release.
 

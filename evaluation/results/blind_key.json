@@ -1,0 +1,76 @@
+{
+ "L01": {
+  "A": "track_search",
+  "B": "taste_studio",
+  "C": "user_playlist"
+ },
+ "L02": {
+  "A": "track_search",
+  "B": "taste_studio",
+  "C": "user_playlist"
+ },
+ "L03": {
+  "A": "track_search",
+  "B": "taste_studio",
+  "C": "user_playlist"
+ },
+ "L04": {
+  "A": "user_playlist",
+  "B": "taste_studio",
+  "C": "track_search"
+ },
+ "L05": {
+  "A": "taste_studio",
+  "B": "user_playlist",
+  "C": "track_search"
+ },
+ "A01": {
+  "A": "track_search",
+  "B": "user_playlist",
+  "C": "taste_studio"
+ },
+ "A02": {
+  "A": "track_search",
+  "B": "taste_studio",
+  "C": "user_playlist"
+ },
+ "A03": {
+  "A": "taste_studio",
+  "B": "track_search",
+  "C": "user_playlist"
+ },
+ "A04": {
+  "A": "track_search",
+  "B": "user_playlist",
+  "C": "taste_studio"
+ },
+ "A05": {
+  "A": "user_playlist",
+  "B": "track_search",
+  "C": "taste_studio"
+ },
+ "M01": {
+  "A": "taste_studio",
+  "B": "track_search"
+ },
+ "M02": {
+  "A": "taste_studio",
+  "B": "track_search",
+  "C": "user_playlist"
+ },
+ "M03": {
+  "A": "taste_studio",
+  "B": "track_search",
+  "C": "user_playlist"
+ },
+ "M04": {
+  "A": "track_search",
+  "B": "taste_studio",
+  "C": "user_playlist"
+ },
+ "M05": {
+  "A": "taste_studio",
+  "B": "track_search",
+  "C": "user_playlist"
+ }
+}

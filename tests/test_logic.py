@@ -83,6 +83,33 @@ class Matching(unittest.TestCase):
             self.assertIsNone(song_matcher._verify(None, {"title": "White Riot", "artist": "Clash", "year": 2025}))
 
 
+class RelatedSongsIgnoreListener(unittest.TestCase):
+    def test_no_taste_context_and_only_seed_excluded(self):
+        captured = {}
+
+        def fake_find(sp, request, listening_data, count, exclude=None):
+            captured.update(listening_data=listening_data, exclude=exclude)
+            return [track("B", "Y")], None
+
+        seed = track("A", "X")
+        data = {"top_artists": [{"name": "Someone"}], "top_tracks": [], "recent_tracks": []}
+        with mock.patch.object(song_matcher, "find_songs", fake_find):
+            song_matcher.find_related_songs(None, seed, data, 1)
+        self.assertEqual(captured["listening_data"], {})
+        self.assertEqual(captured["exclude"], [seed])
+
+    def test_prompt_has_no_taste_line_without_listening_data(self):
+        sent = {}
+
+        def fake_complete(system, user, max_tokens):
+            sent["user"] = user
+            return "Loser | Beck | 1993"
+
+        with mock.patch.object(ai_service, "complete", fake_complete):
+            ai_service.propose_songs("x", {}, 1)
+        self.assertNotIn("top artists", sent["user"])
+
+
 class FindSongs(unittest.TestCase):
     """find_songs with the model and Spotify replaced by fakes."""
 

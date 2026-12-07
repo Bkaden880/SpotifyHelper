@@ -8,7 +8,7 @@ from spotify_service import search_tracks
 
 def render(spotify: Any, data: dict[str, Any]) -> None:
     st.subheader("Find related songs")
-    st.caption("Skips anything in your top tracks and recent plays. That sample is limited, so a result may still be familiar.")
+    st.caption("Recommendations are based only on the song you pick, not on your listening history.")
     song_query = st.text_input(
         "Song",
         placeholder="Title and artist",
@@ -95,7 +95,7 @@ def render(spotify: Any, data: dict[str, Any]) -> None:
             elif recommendations_are_current and "discovery_recommendations" in st.session_state:
                 recommendations = st.session_state.discovery_recommendations
                 if recommendations:
-                    st.write(f"Related tracks not found in your sample ({len(recommendations)}):")
+                    st.write(f"Related tracks ({len(recommendations)}):")
                     for index, track in enumerate(recommendations, start=1):
                         artist_names = ", ".join(track["artists"])
                         col_track, col_link = st.columns([4, 1])

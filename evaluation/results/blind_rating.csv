@@ -1,0 +1,436 @@
+﻿id,set,prompt,list,tracks,your_score_1_10
+L01,literal,Rock songs released before 1977,A,"Kingdom Of Childhood - Joan Baez
+Malcolm In The Middle - Canalss
+God Gave Rock 'N' Roll To You II - KISS
+Box Set - Barenaked Ladies
+Blood to Dust - Bob Wayne
+The Kill - Maggie Rogers
+Rock & Roll Band - Boston
+R.O.C.K. In The U.S.A. (A Salute To 60's Rock) - John Mellencamp
+Dance - Ratt
+Alcoholism - Denis Ashton",4
+L01,literal,Rock songs released before 1977,B,"Sunshine Of Your Love - Cream
+Whole Lotta Love - 1990 Remaster - Led Zeppelin
+Born To Be Wild - Single Version - Steppenwolf
+(I Can't Get No) Satisfaction - Mono - The Rolling Stones
+Light My Fire - The Doors
+Purple Haze - Jimi Hendrix
+Fortunate Son - Creedence Clearwater Revival
+White Room - Cream
+All Right Now - Free
+Layla - Derek & The Dominos",10
+L01,literal,Rock songs released before 1977,C,"Sober to Death - Car Seat Headrest
+Good Morning, Captain - Slint
+Half a Person - 2011 Remaster - The Smiths
+Spider in the Snow - Dismemberment Plan
+patchmade - xaviersobased
+Cage Girl / Camgirl - Jane Remover
+Between the Bars - Elliott Smith
+Never Meant - American Football
+Good Good Things - Descendents
+Masc - Chat Pile",1
+L02,literal,Hip-hop songs from the 1990s,A,"Da Mystery of Chessboxin' - Wu-Tang Clan
+Intergalactic - Beastie Boys
+Endangered Species (Tales From The Darkside) - Ice Cube, Chuck D
+Otha Fish - The Pharcyde
+Kid Vs. Play (The Battle) - From ""House Party"" Soundtrack - Kid 'N Play
+The Ave - Run–D.M.C.
+Endangered Species (Tales From The Darkside) - Remix - Ice Cube, Chuck D, Sir Jinx
+Hip Hop Hooray - Remastered - Naughty By Nature
+90's RnB - Don Trip
+90s Rap Mashup - Austin Williams",10
+L02,literal,Hip-hop songs from the 1990s,B,"Juicy - 2005 Remaster - The Notorious B.I.G.
+C.R.E.A.M. (Cash Rules Everything Around Me) - Wu-Tang Clan
+California Love (remix) (ft. Dr. Dre, Roger Troutman) - Remix - 2Pac, Dr. Dre, Roger
+Gin & Juice - AOL Sessions - Snoop Dogg
+Mo Money Mo Problems (feat. Puff Daddy & Mase) - 2014 Remaster - The Notorious B.I.G., Mase, Diddy
+It Was A Good Day - Ice Cube
+Regulate - Warren G, Nate Dogg
+N.Y. State of Mind - Nas
+Passin' Me By - The Pharcyde
+Sabotage - Beastie Boys",10
+L02,literal,Hip-hop songs from the 1990s,C,"Sober to Death - Car Seat Headrest
+Good Morning, Captain - Slint
+Half a Person - 2011 Remaster - The Smiths
+Spider in the Snow - Dismemberment Plan
+patchmade - xaviersobased
+Cage Girl / Camgirl - Jane Remover
+Between the Bars - Elliott Smith
+Never Meant - American Football
+Good Good Things - Descendents
+Masc - Chat Pile",1
+L03,literal,Songs by Fleetwood Mac,A,"Say Goodbye - Fleetwood Mac
+Goodbye Baby - Fleetwood Mac
+Dreams - 2004 Remaster - Fleetwood Mac
+Gypsy - Fleetwood Mac
+Angel - Fleetwood Mac
+Rhiannon - Fleetwood Mac
+Blow by Blow - Fleetwood Mac
+Oh Well (Pt. 1) - Live at Wembley Arena, London, England, June 20, 1980; 2015 Remaster - Fleetwood Mac
+Hast Thou Considered the Tetrapod - The Jordan Lake Sessions Volume 4 - The Mountain Goats
+I Was Sent - Lunarpanels",10
+L03,literal,Songs by Fleetwood Mac,B,"The Chain - 2004 Remaster - Fleetwood Mac
+Rhiannon - Fleetwood Mac
+Dreams - 2004 Remaster - Fleetwood Mac
+Landslide - Fleetwood Mac
+Go Your Own Way - 2004 Remaster - Fleetwood Mac
+Gold Dust Woman - 2004 Remaster - Fleetwood Mac
+Don't Stop - 2004 Remaster - Fleetwood Mac
+Everywhere - 2017 Remaster - Fleetwood Mac
+Tusk - 2015 Remaster - Fleetwood Mac
+Gypsy - 2016 Remaster - Fleetwood Mac",10
+L03,literal,Songs by Fleetwood Mac,C,"Sober to Death - Car Seat Headrest
+Good Morning, Captain - Slint
+Half a Person - 2011 Remaster - The Smiths
+Spider in the Snow - Dismemberment Plan
+patchmade - xaviersobased
+Cage Girl / Camgirl - Jane Remover
+Between the Bars - Elliott Smith
+Never Meant - American Football
+Good Good Things - Descendents
+Masc - Chat Pile",1
+L04,literal,Pop songs under 3 minutes long,A,"Sober to Death - Car Seat Headrest
+Good Morning, Captain - Slint
+Half a Person - 2011 Remaster - The Smiths
+Spider in the Snow - Dismemberment Plan
+patchmade - xaviersobased
+Cage Girl / Camgirl - Jane Remover
+Between the Bars - Elliott Smith
+Never Meant - American Football
+Good Good Things - Descendents
+Masc - Chat Pile",2
+L04,literal,Pop songs under 3 minutes long,B,"Watermelon Sugar - Harry Styles
+She Loves You - Mono Version / Remastered 2009 - The Beatles
+I Want To Hold Your Hand - Remastered 2009 - The Beatles
+Happy Together - The Turtles
+Build Me Up Buttercup - Mono - The Foundations
+Daydream - The Lovin' Spoonful
+You Really Got Me - The Kinks
+I Want You Back - The Jackson 5
+ABC - The Jackson 5
+My Girl - The Temptations",10
+L04,literal,Pop songs under 3 minutes long,C,"Uniform - Bloc Party
+Fall Asleep in Under 3 Minutes - Silent Rhythm
+Fall Asleep in Under 2 Minutes - Silent Rhythm
+The Poet and the Pendulum - Nightwish
+Three Minute Pop Song - That band from Finland
+The Poet and the Pendulum - Nightwish
+The Poet and the Pendulum - Remastered - Nightwish
+Tour Luv - Ambition
+Levitating - Mini Pop Kids
+1LV - Whutsiznaim",8
+L05,literal,Country songs released after 2015,A,"The Bones - Maren Morris
+God's Country - Blake Shelton
+Whiskey Glasses - Morgan Wallen
+Cold - Chris Stapleton
+Never Wanted To Be That Girl - Carly Pearce, Ashley McBryde
+The Good Ones - Gabby Barrett
+Drinkin' Problem - Midland
+Love You Like That - Canaan Smith
+Old Town Road (feat. Billy Ray Cyrus) - Remix - Lil Nas X, Billy Ray Cyrus",10
+L05,literal,Country songs released after 2015,B,"Sober to Death - Car Seat Headrest
+Good Morning, Captain - Slint
+Half a Person - 2011 Remaster - The Smiths
+Spider in the Snow - Dismemberment Plan
+patchmade - xaviersobased
+Cage Girl / Camgirl - Jane Remover
+Between the Bars - Elliott Smith
+Never Meant - American Football
+Good Good Things - Descendents
+Masc - Chat Pile",1
+L05,literal,Country songs released after 2015,C,"Ravens - Mount Eerie
+Ravens - Live - Mount Eerie
+Beautiful You - Jesu/Sun Kil Moon
+In Another Life - The Killers
+Country Song Came On - Luke Bryan
+COUNTRY SONG - James Johnston
+Country Song Came On - Luke Bryan
+In Another Life - The Killers
+Songs About Us - Jason Aldean, Luke Bryan
+The Walls - Just Jerrell",5
+A01,abstract,Uplifting songs for a sunny morning,A,"The Three Bells - The Browns
+Dark Eyed Sailor - Olivia Chaney
+English Tea - Paul McCartney
+Sunny Morning Birds - Flames Aroma Fire Sounds
+Uplifting Music - Uplifting Music, Feel-good Songs, Calm Happy Songs
+Upbeat Morning Music - Uplifting Music, Feel-good Songs, Calm Happy Songs
+Upbeat Morning Music - Uplifting Music, Feel-good Songs, Calm Happy Songs
+I Need a Summer Song - Tim Horrigan
+A Wonderful Day. Morning Miracle: Awakening to the Beauty of Life’s Wonders. Sunny Serenity: Uplifting Melodies for a Perfect Day - Vibe Shaman
+Morning Sun and Cafe Terrace - Recommended Jazz Cafe Music",8
+A01,abstract,Uplifting songs for a sunny morning,B,"Sober to Death - Car Seat Headrest
+Good Morning, Captain - Slint
+Half a Person - 2011 Remaster - The Smiths
+Spider in the Snow - Dismemberment Plan
+patchmade - xaviersobased
+Cage Girl / Camgirl - Jane Remover
+Between the Bars - Elliott Smith
+Never Meant - American Football
+Good Good Things - Descendents
+Masc - Chat Pile",1
+A01,abstract,Uplifting songs for a sunny morning,C,"Here Comes The Sun - Remastered 2009 - The Beatles
+Walking On A Dream - Empire Of The Sun
+Good Morning - Kanye West
+Dreams - 2004 Remaster - Fleetwood Mac
+Dog Days Are Over - Florence + The Machine
+Send Me On My Way - Rusted Root
+Put Your Records On - Corinne Bailey Rae
+Island In The Sun - Weezer
+Sunny - Bobby Hebb
+Wake Up - Arcade Fire",9
+A02,abstract,Melancholy songs for a rainy night alone,A,"Drivin' My Life Away - Eddie Rabbitt
+Late Night Melancholy - Rude Boy
+Good Day - Yofuw
+Lookin' for Love (Rerecorded) - Johnny Lee
+Lookin’ for Love - Johnny Lee
+Melancholy Snowfall - Michele McLaughlin
+I Wore Sequins For This Very Occasion - The Ides
+Melancholy Moods in Rain - Eithne Maier
+M.B.F. - Pufflick, Jamie RX
+Melancholic Hourglass - APEX SONDER",8
+A02,abstract,Melancholy songs for a rainy night alone,B,"Nightcall - Kavinsky
+The Night We Met - Lord Huron
+River - Leon Bridges
+Holocene - Bon Iver
+Space Song - Beach House
+Fast Car - Tracy Chapman
+Breathe Me - Sia
+Don't Dream It's Over - Crowded House
+Pictures of You - 2010 Remaster - The Cure
+In My Veins - Andrew Belle",8
+A02,abstract,Melancholy songs for a rainy night alone,C,"Sober to Death - Car Seat Headrest
+Good Morning, Captain - Slint
+Half a Person - 2011 Remaster - The Smiths
+Spider in the Snow - Dismemberment Plan
+patchmade - xaviersobased
+Cage Girl / Camgirl - Jane Remover
+Between the Bars - Elliott Smith
+Never Meant - American Football
+Good Good Things - Descendents
+Masc - Chat Pile",7
+A03,abstract,"Warm, mellow music for late-night focus",A,"Night Owl - 2014 - Galimatias
+Slowdive - Slowdive
+Weightless - Marconi Union
+Breathe Me - Sia
+Dreams - 2004 Remaster - Fleetwood Mac
+Heartbeats - José González
+Holocene - Bon Iver
+The Night We Met - Lord Huron
+First Day of My Life - Bright Eyes
+Lost In The Light - Bahamas",2
+A03,abstract,"Warm, mellow music for late-night focus",B,"Every Rule - Charli xcx
+truth - Ken Carson
+truth - Ken Carson
+Real Life Woman - Crowded House
+Bombs in the Ville/Hit the Gas - J. Cole
+Late Night Study Soundscape with Soft Rhythmic Textures - Focus Music For Work, Focus at Work Jazz Playlist, Study Music For Deep Focus
+Late Night Drive - Mellow Lo-Fi for Driving - FM STAR
+Mellow Midnight - Erwin Do, Sam Cross
+Mellow Midnight - størg
+Warm Energy - mellow.",5
+A03,abstract,"Warm, mellow music for late-night focus",C,"Well I Wonder - 2011 Remaster - The Smiths
+Miserable Lie - 2011 Remaster - The Smiths
+You've Got Everything Now - 2011 Remaster - The Smiths
+How Soon Is Now? - 2011 Remaster - The Smiths
+Half a Person - 2011 Remaster - The Smiths
+Unloveable - 2011 Remaster - The Smiths
+This Night Has Opened My Eyes - 2011 Remaster - The Smiths
+Агaтка (Agatha! You're being melodramatic) - Weatherday
+Pretty Girls Make Graves - 2011 Remaster - The Smiths
+100 - Dean Blunt",2
+A04,abstract,High-energy songs for a workout,A,"High Energy - Workout Music
+Let Them Watch - Andy Arthur Smith
+Big Energy - Power Music Workout
+idc bout myself - Mixtortion
+Redbone (with GloRilla) - Lil Baby, GloRilla
+Unicorn Strike Force (High Energy Gaming EDM Music) - EDM Machine
+Goblins for Supper (High Energy Gaming Music) - EDM Machine
+Ain't Shit Changed - WHAR
+Angry Platypus (EDM Soundtrack for Gaming) - EDM Machine
+Zebras Aren't Real (High Velocity Gaming EDM) - EDM Machine",6
+A04,abstract,High-energy songs for a workout,B,"Sober to Death - Car Seat Headrest
+Good Morning, Captain - Slint
+Half a Person - 2011 Remaster - The Smiths
+Spider in the Snow - Dismemberment Plan
+patchmade - xaviersobased
+Cage Girl / Camgirl - Jane Remover
+Between the Bars - Elliott Smith
+Never Meant - American Football
+Good Good Things - Descendents
+Masc - Chat Pile",1
+A04,abstract,High-energy songs for a workout,C,"Eye of the Tiger - Survivor
+Lose Yourself - Eminem
+Uptown Funk (feat. Bruno Mars) - Mark Ronson, Bruno Mars
+Stronger - Kanye West
+Don't Stop Me Now - Live, European Tour / 1979 - Queen
+Feel It Still - Portugal. The Man
+Can't Hold Us (feat. Ray Dalton) - Macklemore, Ryan Lewis, Macklemore & Ryan Lewis, Ray Dalton
+POWER - Kanye West
+Turn Down for What - DJ Snake, Lil Jon
+Bangarang (feat. Sirah) - Skrillex, Sirah",9
+A05,abstract,"Dreamy, hazy songs with lots of reverb",A,"Sober to Death - Car Seat Headrest
+Good Morning, Captain - Slint
+Half a Person - 2011 Remaster - The Smiths
+Spider in the Snow - Dismemberment Plan
+patchmade - xaviersobased
+Cage Girl / Camgirl - Jane Remover
+Between the Bars - Elliott Smith
+Never Meant - American Football
+Good Good Things - Descendents
+Masc - Chat Pile",1
+A05,abstract,"Dreamy, hazy songs with lots of reverb",B,"Tall Poppies - Yard Act
+Critical Beatdown - Ultramagnetic MC's
+As the Romans Do - Theo Katzman
+Walker Valley - Murder Jim Quimby
+same patterns - drymyeyes
+Dreamy Vibes - Calmly
+Dream Haze - Avery's Ambient
+Dreamy - Escix V
+Reverbed (500 Hz LP, 100 Hz HP) - NC2 LABORATORIES
+Melodic Drizzle Reverberations, Pt. 8 - Rain Fruits Sounds, Rain Fruits, Sleep Fruits Music",6
+A05,abstract,"Dreamy, hazy songs with lots of reverb",C,"Dreams - 2004 Remaster - Fleetwood Mac
+Just like Heaven - The Cure
+Space Song - Beach House
+Cherry-coloured Funk - Cocteau Twins
+Midnight City - M83
+Heart-Shaped Box - Nirvana
+Fade Into You - Mazzy Star
+Breathe (In the Air) - Pink Floyd
+Sea of Love - Cat Power
+Holocene - Bon Iver",9
+M01,mixed,Uplifting 80s synth-pop under 4 minutes,A,"Take on Me - a-ha
+Hungry Like the Wolf - 2009 Remaster - Duran Duran
+Don't You Want Me - The Human League
+Everybody Wants To Rule The World - Tears For Fears
+Just Can't Get Enough - Depeche Mode
+Smalltown Boy - Bronski Beat
+I Ran (So Far Away) - A Flock Of Seagulls
+Obsession - Animotion
+Voices Carry - 'Til Tuesday
+Hold Me Now - Thompson Twins",8
+M01,mixed,Uplifting 80s synth-pop under 4 minutes,B,"Upbeat 2 - 80s Retro Wave Synth Pop Mix - Aries Beats
+Uplifting 80s Nostalgia (No Copyright Synthwave) - Eduard Perelyhin
+Upbeat - New Wave Pop Beat Mix - Aries Beats
+80s Synthpop Music - Music Mood Catalog
+Sign$ - Shon Plant
+Sign$ - Shon Plant
+Can't Lose - Yung Sgetti
+no auto! - Extended - kuzy!
+Krazy Lil Jawn - Ham Bome
+Nostalgic Synthwave (Sleep Music) - Silent Rhythm",2
+M02,mixed,Melancholy folk songs released after 2010,A,"Holocene - Bon Iver
+The Night We Met - Lord Huron
+Futile Devices - Sufjan Stevens
+Nothing Arrived - Live from Spotify London - Villagers
+The Curse - Live - Agnes Obel
+If We Were Vampires - Live - Jason Isbell and the 400 Unit, Jason Isbell",8
+M02,mixed,Melancholy folk songs released after 2010,B,"Free Time with the Frogs (English Version) - Hannes Enkel
+The Interview - The Smashing Pumpkins
+Give Me More Oxygen - DJ KIMERA
+Sad Songs And Waltzes - Keith Whitley
+Summer Long - MASTERPIECE, DRIEL, Xaje
+Traditional Folk Tune - Sound Haven
+Folkvangr - Danheim
+GO F*CK YOURSELF - Southern Dark Country
+The Sound of Silence - Dark Country Version - Ventry
+Moderate or Good - Kieran Simkin",4
+M02,mixed,Melancholy folk songs released after 2010,C,"Sober to Death - Car Seat Headrest
+Good Morning, Captain - Slint
+Half a Person - 2011 Remaster - The Smiths
+Spider in the Snow - Dismemberment Plan
+patchmade - xaviersobased
+Cage Girl / Camgirl - Jane Remover
+Between the Bars - Elliott Smith
+Never Meant - American Football
+Good Good Things - Descendents
+Masc - Chat Pile",1
+M03,mixed,Dreamy shoegaze from the early 1990s,A,"only shallow - my bloody valentine
+soon - my bloody valentine
+Alison - Slowdive
+When the Sun Hits - Slowdive
+Vapour Trail - Ride
+Leave Them All Behind - 2001 Remaster - Ride
+De-Luxe - Lush
+Sweetness and Light - Lush
+Pearl - Edit - Chapterhouse
+Don't Look Now - Chapterhouse",9
+M03,mixed,Dreamy shoegaze from the early 1990s,B,"Da Summa - Three 6 Mafia
+TRIDENT 2 - Dean Blunt
+when you sleep - my bloody valentine
+TRIDENT 2 - Dean Blunt
+Silver Sable - Cigarettes After Sex
+sometimes - my bloody valentine
+Dagger - Slowdive
+1st of Tha Month - Bone Thugs-N-Harmony
+Sometimes - my bloody valentine
+to here knows when - my bloody valentine",2
+M03,mixed,Dreamy shoegaze from the early 1990s,C,"Never Catch Me - Flying Lotus, Kendrick Lamar
+XXX. FEAT. U2. - Kendrick Lamar, U2
+FEAR. - Kendrick Lamar
+BUSY / SIRENS - Saba, theMIND
+LOGOUT - Saba
+Savage Nomad - Danny Brown
+Self Control - Frank Ocean
+White Ferrari - Frank Ocean
+Call Me Maybe - Carly Rae Jepsen
+Rainbow Six - JPEGMAFIA",1
+M04,mixed,Upbeat Motown songs from the 1960s,A,"Motownphilly - Boyz II Men
+Winds Of The Old Days - Joan Baez
+Back To The Grill - MC Serch
+Motownphilly - Boyz II Men
+Stop! In The Name Of Love - The Supremes
+Thong Song - 1950s Motown Choir Cover Version - Extended - The Classic Soul Choir
+Strawberry Sunscreen - Christopher Blair
+Uber (feat. Mike Jones) - Mac Miller, Mike Jones
+Glamour Life (feat. Fat Joe, Triple Seis, Armageddon & Cuban Link) - Big Pun, Fat Joe, Triple Seis, Armageddon, Cuban Link
+Sh.Fe.MC's - Edit - De La Soul, A Tribe Called Quest",2
+M04,mixed,Upbeat Motown songs from the 1960s,B,"I Can't Help Myself (Sugar Pie, Honey Bunch) - Four Tops
+Reach Out I'll Be There - Four Tops
+Uptight (Everything's Alright) - Stevie Wonder
+You Can't Hurry Love - The Supremes
+Baby Love - The Supremes
+Ain't Too Proud To Beg - The Temptations
+My Girl - The Temptations
+Do You Love Me - Mono Single - The Contours
+Please Mr. Postman - Single Version / Mono - The Marvelettes
+Going To A Go-Go - Smokey Robinson & The Miracles",8
+M04,mixed,Upbeat Motown songs from the 1960s,C,"Sober to Death - Car Seat Headrest
+Good Morning, Captain - Slint
+Half a Person - 2011 Remaster - The Smiths
+Spider in the Snow - Dismemberment Plan
+patchmade - xaviersobased
+Cage Girl / Camgirl - Jane Remover
+Between the Bars - Elliott Smith
+Never Meant - American Football
+Good Good Things - Descendents
+Masc - Chat Pile",1
+M05,mixed,"Dark, atmospheric songs longer than 6 minutes",A,"Rime of the Ancient Mariner (2015 Remaster) - Iron Maiden
+The End - The Doors
+Echoes - Pink Floyd
+Shine On You Crazy Diamond (Pts. 1-5) - Pink Floyd
+Blackwater Park - Opeth
+Lateralus - TOOL
+Bela Lugosi's Dead - The Hunger Mix - Bauhaus
+One Hundred Years (Live in Paris) - 2024 Remaster - The Cure
+Svefn-g-englar - Sigur Rós
+Ghosts - 2003 Digital Remaster - Japan",9
+M05,mixed,"Dark, atmospheric songs longer than 6 minutes",B,"Hall Monitor - Audiotree Live Version - Pet Symmetry, Audiotree
+This Grudge - Alanis Morissette
+Dark Gothic Ambient - Myers Music
+I'm Innocent - Murs
+Becoming Unbecoming - Leanna Firestone
+ominous - insensible
+Hotel California / Only Women Bleed / Knockin' On Heaven's Door - Live In Las Vegas, Thomas & Mack Center - January 25, 1992 - Guns N' Roses
+dark snowy night - daniel.mp3
+dark snowy night - Slowed & Reverb Version - daniel.mp3
+dark snowy night - Speed Up Version - daniel.mp3",4
+M05,mixed,"Dark, atmospheric songs longer than 6 minutes",C,"Sober to Death - Car Seat Headrest
+Good Morning, Captain - Slint
+Half a Person - 2011 Remaster - The Smiths
+Spider in the Snow - Dismemberment Plan
+patchmade - xaviersobased
+Cage Girl / Camgirl - Jane Remover
+Between the Bars - Elliott Smith
+Never Meant - American Football
+Good Good Things - Descendents
+Masc - Chat Pile",1
