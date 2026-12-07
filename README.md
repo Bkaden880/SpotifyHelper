@@ -53,6 +53,63 @@ It is a single-user app meant to run on your own machine. It is not set up for m
 
 Open the URL Streamlit prints, then choose **Continue with Spotify**. Your listening data loads automatically after sign-in. The sign-in is remembered between runs until you choose **Sign out**. Reload the page to fetch fresh data.
 
+## Live demo
+
+**App:** _add your Streamlit URL here_
+
+The hosted app runs in **demo mode**: it is signed in to a shared demo Spotify account, so you can use every tab without signing in. Try:
+
+- **Build:** `Uplifting 80s synth-pop under 4 minutes`, or an edge case such as `Songs by Fleetwood Mac released in 2030`
+- **Ask:** `Which artists do I listen to most, and what genres are they?`
+- **Discover:** pick any track from the list
+- **Playlists:** pick a playlist, then ask `songs sung by women`
+
+Saved playlists go to the demo account and are visible to other visitors.
+
+## Deploying (Streamlit Community Cloud)
+
+1. Push this repository to GitHub.
+2. In the Spotify Developer Dashboard, add the demo account's email under **User Management**. Development-mode apps only work for listed users.
+3. Get the demo account's refresh token. Locally, with your `.env` set up, run the helper below, open the URL in a private browser window, sign in as the demo account, and paste back the address you're redirected to:
+
+   ```powershell
+   python scripts/get_refresh_token.py
+   ```
+
+4. At [share.streamlit.io](https://share.streamlit.io), create an app from the repo with `app.py` as the main file and Python 3.11+. Under **Advanced settings → Secrets**, add:
+
+   ```toml
+   SPOTIFY_CLIENT_ID = "..."
+   SPOTIFY_CLIENT_SECRET = "..."
+   SPOTIFY_REFRESH_TOKEN = "..."
+   GROQ_API_KEY = "..."
+   GROQ_MODEL = "openai/gpt-oss-120b"
+   ```
+
+When `SPOTIFY_REFRESH_TOKEN` is set, the app skips sign-in and hides **Sign out**. Without it, the app works as before, with each user signing in. Never commit these values.
+
+## Evaluation
+
+`evaluation/prompts.json` holds 60 prompts in three sets of 20: **literal** constraints (era, length, artist), **abstract** constraints (mood, texture, influences) and **mixed**. Literal constraints are stored in machine-checkable form.
+
+```powershell
+python evaluation/run_eval.py              # all 60, resumable
+python evaluation/run_eval.py --limit 5    # quick trial
+python evaluation/run_eval.py --report-only
+```
+
+Each prompt is run through the app's pipeline and two baselines, all asked for 10 tracks:
+
+| System | What it is |
+|---|---|
+| `taste_studio` | This app: propose → verify → review |
+| `track_search` | Spotify track search with the prompt text as keywords |
+| `user_playlist` | The first user-made playlist Spotify returns for the prompt (the proposal's baseline). Development-mode apps get 403 on many playlists, so some prompts have no value. |
+
+Metrics: **literal violation rate** (tracks breaking a constraint, checked against Spotify metadata), **judge score** (1-10 blind fit rating by an LLM), **unique artists** (diversity), and **tokens** and **seconds** per playlist. Results go to `evaluation/results/`: `summary.md` (tables, violations, short playlists) and `playlists.csv`, which has an empty `manual_score_1_10` column for your own ratings.
+
+Caveats: the judge is an LLM, often the same model that built the playlist, so its scores can be biased toward this app. Spotify's release date is often a reissue or compilation date, so some "year" violations are a true song from the right era on a later release.
+
 ## How playlist generation works
 
 The Build and Discover tabs use the same three steps, in up to three rounds:

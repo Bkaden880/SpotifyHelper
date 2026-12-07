@@ -1,5 +1,6 @@
 import os
 import re
+import threading
 from typing import Any
 
 from dotenv import load_dotenv
@@ -9,6 +10,10 @@ load_dotenv()
 
 DEFAULT_MODEL = "llama-3.3-70b-versatile"
 PROPOSE_ATTEMPTS = 3
+
+# Running totals across all completions in this process; the evaluation script reads them.
+TOKEN_USAGE = {"prompt": 0, "completion": 0, "calls": 0}
+_usage_lock = threading.Lock()
 
 # "1. " / "12) " / "- " list markers. Deliberately not bare digits: "1979" and "99 Problems" are titles.
 _LIST_MARKER = re.compile(r"^\s*(?:\d+[.)]\s+|[-*•]\s+)")
@@ -31,6 +36,11 @@ def complete(system: str, user: str, max_tokens: int, effort: str = "low") -> st
         max_completion_tokens=max_tokens,
         **extra,
     )
+    if response.usage:
+        with _usage_lock:
+            TOKEN_USAGE["prompt"] += response.usage.prompt_tokens or 0
+            TOKEN_USAGE["completion"] += response.usage.completion_tokens or 0
+            TOKEN_USAGE["calls"] += 1
     choice = response.choices[0] if response.choices else None
     if not choice or not (choice.message.content or "").strip():
         reason = f" (finish reason: {choice.finish_reason})" if choice else ""

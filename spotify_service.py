@@ -6,6 +6,7 @@ import spotipy
 from dotenv import load_dotenv
 from requests.adapters import HTTPAdapter
 from spotipy.exceptions import SpotifyException
+from spotipy.cache_handler import MemoryCacheHandler
 from spotipy.oauth2 import SpotifyOAuth, SpotifyOauthError
 from urllib3.util.retry import Retry
 
@@ -17,18 +18,38 @@ SCOPES = (
 )
 
 
+def demo_refresh_token() -> str | None:
+    """Set SPOTIFY_REFRESH_TOKEN (e.g. in hosting secrets) to run as a shared demo account.
+
+    Visitors then skip Spotify sign-in and all see the demo account's data.
+    """
+    return os.getenv("SPOTIFY_REFRESH_TOKEN", "").strip() or None
+
+
+def is_demo_mode() -> bool:
+    return demo_refresh_token() is not None
+
+
 def get_spotify_oauth() -> SpotifyOAuth:
     client_id = os.getenv("SPOTIFY_CLIENT_ID")
     client_secret = os.getenv("SPOTIFY_CLIENT_SECRET")
     redirect_uri = os.getenv("SPOTIFY_REDIRECT_URI", "http://127.0.0.1:8501")
     if not client_id or not client_secret:
         raise ValueError("Set SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET in your .env file.")
+    refresh_token = demo_refresh_token()
+    cache_handler = None
+    if refresh_token:
+        # expires_at=0 makes spotipy refresh on first use; nothing is written to disk.
+        cache_handler = MemoryCacheHandler(
+            {"access_token": "", "refresh_token": refresh_token, "expires_at": 0, "scope": SCOPES}
+        )
     return SpotifyOAuth(
         client_id=client_id,
         client_secret=client_secret,
         redirect_uri=redirect_uri,
         scope=SCOPES,
         open_browser=False,
+        cache_handler=cache_handler,
     )
 
 
@@ -70,6 +91,8 @@ def _session() -> requests.Session:
 
 
 def sign_out() -> None:
+    if is_demo_mode():
+        return
     try:
         os.remove(get_spotify_oauth().cache_handler.cache_path)
     except (OSError, ValueError):
@@ -155,6 +178,7 @@ def search_tracks(sp: spotipy.Spotify, query: str, limit: int = 10) -> list[dict
                 "artists": [artist.get("name", "") for artist in track.get("artists", [])],
                 "album": album.get("name", ""),
                 "release_date": album.get("release_date", ""),
+                "duration_ms": track.get("duration_ms"),
             }
         )
     return candidates
