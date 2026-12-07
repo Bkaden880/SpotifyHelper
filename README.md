@@ -1,5 +1,7 @@
 # Taste Studio
 
+**App:** https://spotifytastestudio.streamlit.app/
+
 A local Streamlit app that reads your Spotify listening data and uses a Groq-hosted model to answer questions about it, build playlists, find related songs, and analyze your playlists.
 
 It is a single-user app meant to run on your own machine. It is not set up for multi-user hosting.
@@ -54,8 +56,6 @@ It is a single-user app meant to run on your own machine. It is not set up for m
 Open the URL Streamlit prints, then choose **Continue with Spotify**. Your listening data loads automatically after sign-in. The sign-in is remembered between runs until you choose **Sign out**. Reload the page to fetch fresh data.
 
 ## Live demo
-
-**App:** https://spotifytastestudio.streamlit.app/
 
 The hosted app runs in **demo mode**: it is signed in to a shared demo Spotify account, so you can use every tab without signing in. Try:
 
